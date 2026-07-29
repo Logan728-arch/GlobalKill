@@ -35,8 +35,8 @@ function App() {
   return (
     <div
       style={{
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100%',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
@@ -44,7 +44,7 @@ function App() {
       }}
     >
       <Toolbar />
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      <div style={{ display: 'flex', flex: 1, overflow: 'auto', minWidth: 0 }}>
         <LeftPanel />
         <CanvasArea />
         <RightPanel />

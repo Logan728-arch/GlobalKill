@@ -11,7 +11,8 @@ export default function LeftPanel() {
   return (
     <div
       style={{
-        width: '260px',
+        width: '240px',
+        flex: '0 0 240px',
         backgroundColor: '#FFFFFF',
         borderRight: '1px solid #D1D5DB',
         display: 'flex',

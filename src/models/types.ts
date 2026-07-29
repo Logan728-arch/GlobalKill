@@ -8,10 +8,12 @@ export interface Asset {
   createdAt: number;
 }
 
+export type LayerType = 'image' | 'text' | 'qrcode';
+
 export interface Layer {
   id: string;
   name: string;
-  type: 'image' | 'text';
+  type: LayerType;
   visible: boolean;
   locked: boolean;
   x: number;
@@ -31,6 +33,10 @@ export interface Layer {
   align?: 'left' | 'center' | 'right';
   lineHeight?: number;
   letterSpacing?: number;
+  // QR Code specific
+  qrContent?: string;
+  qrForeground?: string;
+  qrBackground?: string;
 }
 
 export interface Card {

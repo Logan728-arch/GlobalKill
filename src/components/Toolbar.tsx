@@ -1,7 +1,7 @@
 import { useAppStore } from '../stores/useAppStore';
 
 export default function Toolbar() {
-  const { createProject, workspace, createCard } = useAppStore();
+  const { createProject, workspace, createCard, addQrCodeLayer, addTextLayer, selectedLayerId, deleteLayer } = useAppStore();
 
   const handleNewProject = async () => {
     const name = prompt('请输入项目名称:');
@@ -16,6 +16,8 @@ export default function Toolbar() {
       await createCard(name.trim());
     }
   };
+
+  const hasCard = !!(workspace?.currentProjectId && workspace?.currentCardId);
 
   return (
     <div
@@ -44,6 +46,32 @@ export default function Toolbar() {
         <button onClick={handleNewCard} style={btnStyle}>
           <span>+</span> 新建卡牌
         </button>
+      )}
+
+      {hasCard && (
+        <>
+          <div style={{ width: '1px', height: '24px', backgroundColor: '#D1D5DB' }} />
+
+          <button onClick={addQrCodeLayer} style={{ ...btnStyle, backgroundColor: '#5C1214', color: '#FFFAF0', borderColor: '#5C1214' }}>
+            <span>📱</span> 添加二维码
+          </button>
+
+          <button onClick={addTextLayer} style={btnStyle}>
+            <span>📝</span> 添加文字
+          </button>
+        </>
+      )}
+
+      {selectedLayerId && hasCard && (
+        <>
+          <div style={{ width: '1px', height: '24px', backgroundColor: '#D1D5DB' }} />
+          <button
+            onClick={() => deleteLayer(selectedLayerId)}
+            style={{ ...btnStyle, color: '#DC2626', borderColor: '#FCA5A5' }}
+          >
+            <span>🗑️</span> 删除图层
+          </button>
+        </>
       )}
     </div>
   );
