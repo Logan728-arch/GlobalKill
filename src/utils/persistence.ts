@@ -3,17 +3,17 @@ import type { Project, Workspace } from '../models/types';
 
 // Configure localforage instances for different data types
 const projectStore = localforage.createInstance({
-  name: 'GlobalKillEditor',
+  name: 'DreamPetIs',
   storeName: 'projects',
 });
 
 const workspaceStore = localforage.createInstance({
-  name: 'GlobalKillEditor',
+  name: 'DreamPetIs',
   storeName: 'workspace',
 });
 
 const assetStore = localforage.createInstance({
-  name: 'GlobalKillEditor',
+  name: 'DreamPetIs',
   storeName: 'assets',
 });
 

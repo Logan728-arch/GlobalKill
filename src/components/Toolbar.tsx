@@ -31,7 +31,7 @@ export default function Toolbar() {
       }}
     >
       <span style={{ fontWeight: 'bold', fontSize: '16px', color: '#1F2937', marginRight: '16px' }}>
-        GlobalKill Card Editor
+        Dream Pet is
       </span>
 
       <div style={{ width: '1px', height: '24px', backgroundColor: '#D1D5DB' }} />

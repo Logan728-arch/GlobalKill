@@ -1,4 +1,4 @@
-// Global Kill Card Editor - Core Data Models
+// Dream Pet is - Core Data Models
 
 export interface Asset {
   id: string;
